@@ -7,7 +7,7 @@ import type { ActionResult } from '@/lib/session'
 
 /**
  * Runs an existing server action, shows its message or error as a toast, keeps the error for inline display,
- * and refreshes server-rendered data after a success.
+ * and refreshes server-rendered data afterwards.
  */
 export function useAction() {
   const router = useRouter()
@@ -22,11 +22,12 @@ export function useAction() {
         if (result.ok) {
           toast.success(result.message ?? 'Saved.')
           onOk?.()
-          router.refresh()
         } else {
           setError(result.error)
           toast.error(result.error)
         }
+        // Refresh either way so a refused change shows the record as it now stands.
+        router.refresh()
       } catch {
         const message = 'Something went wrong while saving. Try again.'
         setError(message)

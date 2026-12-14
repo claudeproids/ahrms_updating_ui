@@ -113,11 +113,14 @@ export async function updateIncidentStatus(incidentId: number, toStatus: string,
   if ((toStatus === 'DISMISSED' || current.status === 'CLOSED') && cleanNote.length < 10) {
     return { ok: false, error: 'Add a short reason (at least 10 characters) for this change.' }
   }
-  await db.transaction(async (tx) => {
-    await tx
+  const changed = await db.transaction(async (tx) => {
+    const moved = await tx
       .update(incidents)
       .set({ status: toStatus, updatedAt: manilaNow })
       .where(and(eq(incidents.incidentId, incidentId), eq(incidents.status, current.status)))
+      .returning({ id: incidents.incidentId })
+    // Someone else moved the case after it was read: record nothing.
+    if (!moved.length) return false
     await writeAudit(
       {
         userId: staff.userId,
@@ -128,7 +131,9 @@ export async function updateIncidentStatus(incidentId: number, toStatus: string,
       },
       tx,
     )
+    return true
   })
+  if (!changed) return { ok: false, error: 'This case changed while you were working. Refresh and try again.' }
   revalidatePath(`/incidents/${incidentId}`)
   revalidatePath('/incidents')
   revalidatePath('/dashboard')
