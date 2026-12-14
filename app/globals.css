@@ -103,3 +103,13 @@
     @apply outline-2 outline-offset-2 outline-ring;
   }
 }
+
+/* Organic shapes for the sign-in and recovery screens only. */
+@layer components {
+  .auth-blob {
+    border-radius: 58% 42% 63% 37% / 45% 55% 45% 55%;
+  }
+  .auth-blob-alt {
+    border-radius: 41% 59% 38% 62% / 57% 39% 61% 43%;
+  }
+}

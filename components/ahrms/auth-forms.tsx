@@ -95,10 +95,10 @@ export function SignInForm({ demo }: { demo: boolean }) {
             Seeded from the repository with password <code className="rounded bg-muted px-1 font-mono">AhrmsDemo!2026</code>.
           </p>
           <ul className="flex flex-col gap-1 font-mono text-xs text-foreground">
-            <li>admin@ahrms.test — Administrator</li>
-            <li>police.cruz@ahrms.test — Police officer</li>
-            <li>shelter.reyes@ahrms.test — Shelter staff</li>
-            <li>reviewer.santos@ahrms.test — Reviewer</li>
+            <li>maria.villanueva@ahrms.test — Administrator</li>
+            <li>ricardo.santos@ahrms.test — Police officer</li>
+            <li>bea.lopez@ahrms.test — Shelter staff</li>
+            <li>leticia.granado@ahrms.test — Reviewer</li>
           </ul>
         </div>
       ) : null}
