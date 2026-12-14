@@ -1,0 +1,107 @@
+﻿evidence_id,incident_id,uploaded_by,source_link,media_type,caption,uploaded_at
+1,1,12,private/evidence/INC-2026-0001/EV-0001.jpg,image/jpeg,,2026-01-15 00:09:07
+2,1,12,private/evidence/INC-2026-0001/EV-0002.pdf,application/pdf,Witness affidavit (scanned),2026-01-15 22:59:07
+3,3,7,private/evidence/INC-2026-0003/EV-0003.pdf,application/pdf,Rescue and turnover form,2026-01-18 11:44:37
+4,3,7,private/evidence/INC-2026-0003/EV-0004.jpg,image/jpeg,Photo of the animal's living area,2026-01-19 17:38:37
+5,5,8,private/evidence/INC-2026-0005/EV-0005.jpg,image/jpeg,Close-up photo of the animal's injuries,2026-02-06 14:23:37
+6,5,8,private/evidence/INC-2026-0005/EV-0006.jpg,image/jpeg,Close-up photo of the animal's injuries,2026-02-08 14:01:37
+7,6,9,private/evidence/INC-2026-0006/EV-0007.pdf,application/pdf,Witness affidavit (scanned),2026-02-16 10:41:34
+8,7,5,private/evidence/INC-2026-0007/EV-0008.png,image/png,Scanned photo from the complainant,2026-02-18 20:40:01
+9,7,11,private/evidence/INC-2026-0007/EV-0009.jpg,image/jpeg,Close-up photo of the animal's injuries,2026-02-21 09:47:01
+10,8,7,private/evidence/INC-2026-0008/EV-0010.mp4,video/mp4,Phone video taken by a witness,2026-02-23 01:47:05
+11,9,11,private/evidence/INC-2026-0009/EV-0011.png,image/png,Scanned photo from the complainant,2026-02-24 17:08:53
+12,10,7,private/evidence/INC-2026-0010/EV-0012.jpg,image/jpeg,"Scene photo at Brgy. Santolan, Pasig",2026-03-09 05:50:23
+13,10,7,private/evidence/INC-2026-0010/EV-0013.jpg,image/jpeg,"Scene photo at Brgy. Santolan, Pasig",2026-03-09 06:11:23
+14,11,8,private/evidence/INC-2026-0011/EV-0014.jpg,image/jpeg,"Scene photo at Brgy. Manggahan, Pasig",2026-03-10 10:39:35
+15,12,12,private/evidence/INC-2026-0012/EV-0015.pdf,application/pdf,Rescue and turnover form,2026-03-22 01:42:57
+16,12,12,private/evidence/INC-2026-0012/EV-0016.jpg,image/jpeg,Close-up photo of the animal's injuries,2026-03-22 17:10:57
+17,13,9,private/evidence/INC-2026-0013/EV-0017.jpg,image/jpeg,Photo of the animal's living area,2026-03-20 07:40:34
+18,13,9,private/evidence/INC-2026-0013/EV-0018.jpg,image/jpeg,Photo of the animal upon rescue,2026-03-20 14:30:34
+19,13,6,private/evidence/INC-2026-0013/EV-0019.jpg,image/jpeg,Photo of the animal upon rescue,2026-03-20 22:50:34
+20,14,4,private/evidence/INC-2026-0014/EV-0020.jpg,image/jpeg,Photo of the animal's living area,2026-03-28 13:24:36
+21,14,4,private/evidence/INC-2026-0014/EV-0021.jpg,image/jpeg,Photo of the animal's living area,2026-03-28 21:13:36
+22,14,4,private/evidence/INC-2026-0014/EV-0022.jpg,image/jpeg,Close-up photo of the animal's injuries,2026-03-29 19:47:36
+23,14,3,private/evidence/INC-2026-0014/EV-0023.mp4,video/mp4,Video recorded by the complainant,2026-03-30 14:17:36
+24,15,6,private/evidence/INC-2026-0015/EV-0024.jpg,image/jpeg,,2026-04-07 20:23:46
+25,15,11,private/evidence/INC-2026-0015/EV-0025.jpg,image/jpeg,Close-up photo of the animal's injuries,2026-04-08 06:13:46
+26,15,11,private/evidence/INC-2026-0015/EV-0026.mp4,video/mp4,Video recorded by the complainant,2026-04-10 02:35:46
+27,16,7,private/evidence/INC-2026-0016/EV-0027.pdf,application/pdf,Rescue and turnover form,2026-04-15 12:35:34
+28,17,9,private/evidence/INC-2026-0017/EV-0028.jpg,image/jpeg,,2026-04-18 07:02:51
+29,18,11,private/evidence/INC-2026-0018/EV-0029.jpg,image/jpeg,Close-up photo of the animal's injuries,2026-04-19 00:19:56
+30,18,6,private/evidence/INC-2026-0018/EV-0030.jpg,image/jpeg,Close-up photo of the animal's injuries,2026-04-19 10:33:56
+31,20,5,private/evidence/INC-2026-0020/EV-0031.jpg,image/jpeg,Photo of the animal's living area,2026-04-24 13:13:53
+32,20,3,private/evidence/INC-2026-0020/EV-0032.jpg,image/jpeg,Photo of the animal's living area,2026-04-25 16:52:53
+33,21,12,private/evidence/INC-2026-0021/EV-0033.pdf,application/pdf,Rescue and turnover form,2026-05-05 20:50:31
+34,21,3,private/evidence/INC-2026-0021/EV-0034.jpg,image/jpeg,,2026-05-07 05:21:31
+35,23,7,private/evidence/INC-2026-0023/EV-0035.pdf,application/pdf,Veterinary examination report,2026-05-17 09:19:35
+36,23,7,private/evidence/INC-2026-0023/EV-0036.jpg,image/jpeg,"Scene photo at Tondo, Manila",2026-05-18 08:52:35
+37,25,6,private/evidence/INC-2026-0025/EV-0037.jpg,image/jpeg,"Scene photo at Brgy. San Antonio, Makati",2026-05-23 15:44:47
+38,25,3,private/evidence/INC-2026-0025/EV-0038.png,image/png,Screenshot of the online listing,2026-05-24 13:19:47
+39,27,11,private/evidence/INC-2026-0027/EV-0039.jpg,image/jpeg,Photo of the animal's living area,2026-06-06 06:20:49
+40,27,11,private/evidence/INC-2026-0027/EV-0040.pdf,application/pdf,Veterinary examination report,2026-06-06 15:39:49
+41,27,11,private/evidence/INC-2026-0027/EV-0041.mp4,video/mp4,Video recorded by the complainant,2026-06-06 22:07:49
+42,28,12,private/evidence/INC-2026-0028/EV-0042.jpg,image/jpeg,Photo of the animal upon rescue,2026-06-09 21:57:45
+43,28,12,private/evidence/INC-2026-0028/EV-0043.jpg,image/jpeg,"Scene photo at Brgy. Signal Village, Taguig",2026-06-10 02:23:45
+44,29,8,private/evidence/INC-2026-0029/EV-0044.mp4,video/mp4,Video recorded by the complainant,2026-06-08 19:16:41
+45,30,5,private/evidence/INC-2026-0030/EV-0045.pdf,application/pdf,Veterinary examination report,2026-06-23 18:56:37
+46,30,5,private/evidence/INC-2026-0030/EV-0046.jpg,image/jpeg,"Scene photo at Brgy. Sagad, Pasig",2026-06-24 18:17:37
+47,30,5,private/evidence/INC-2026-0030/EV-0047.pdf,application/pdf,Barangay blotter copy,2026-06-26 01:01:37
+48,31,10,private/evidence/INC-2026-0031/EV-0048.mp4,video/mp4,CCTV footage from a nearby establishment,2026-07-04 02:43:42
+49,32,6,private/evidence/INC-2026-0032/EV-0049.jpg,image/jpeg,Photo of the animal's living area,2026-07-05 21:44:44
+50,33,7,private/evidence/INC-2026-0033/EV-0050.jpg,image/jpeg,,2026-07-05 12:59:43
+51,33,4,private/evidence/INC-2026-0033/EV-0051.jpg,image/jpeg,Photo of the animal upon rescue,2026-07-05 17:24:43
+52,34,6,private/evidence/INC-2026-0034/EV-0052.jpg,image/jpeg,Photo of the animal's living area,2026-07-20 02:49:17
+53,34,4,private/evidence/INC-2026-0034/EV-0053.jpg,image/jpeg,,2026-07-21 16:05:17
+54,35,11,private/evidence/INC-2026-0035/EV-0054.mp4,video/mp4,Phone video taken by a witness,2026-07-26 15:07:21
+55,35,11,private/evidence/INC-2026-0035/EV-0055.jpg,image/jpeg,Photo of the animal upon rescue,2026-07-26 16:43:21
+56,36,10,private/evidence/INC-2026-0036/EV-0056.jpg,image/jpeg,Photo of the animal's living area,2026-07-29 19:40:31
+57,36,10,private/evidence/INC-2026-0036/EV-0057.png,image/png,Screenshot of the online listing,2026-07-31 00:23:31
+58,36,10,private/evidence/INC-2026-0036/EV-0058.mp4,video/mp4,Video recorded by the complainant,2026-07-31 10:22:31
+59,38,6,private/evidence/INC-2026-0038/EV-0059.mp4,video/mp4,CCTV footage from a nearby establishment,2026-08-10 05:10:32
+60,39,4,private/evidence/INC-2026-0039/EV-0060.mp4,video/mp4,Video recorded by the complainant,2026-08-18 15:01:21
+61,39,7,private/evidence/INC-2026-0039/EV-0061.jpg,image/jpeg,Photo of the animal upon rescue,2026-08-21 08:23:21
+62,40,11,private/evidence/INC-2026-0040/EV-0062.mp4,video/mp4,CCTV footage from a nearby establishment,2026-08-20 00:04:59
+63,40,11,private/evidence/INC-2026-0040/EV-0063.jpg,image/jpeg,Close-up photo of the animal's injuries,2026-08-20 03:04:59
+64,40,11,private/evidence/INC-2026-0040/EV-0064.mp4,video/mp4,CCTV footage from a nearby establishment,2026-08-20 23:12:59
+65,40,11,private/evidence/INC-2026-0040/EV-0065.jpg,image/jpeg,Photo of the animal upon rescue,2026-08-21 16:23:59
+66,41,10,private/evidence/INC-2026-0041/EV-0066.png,image/png,Screenshot of social media post,2026-08-24 12:37:50
+67,42,5,private/evidence/INC-2026-0042/EV-0067.jpg,image/jpeg,"Scene photo at Brgy. Manggahan, Pasig",2026-08-28 13:22:34
+68,42,5,private/evidence/INC-2026-0042/EV-0068.jpg,image/jpeg,Photo of the animal upon rescue,2026-08-29 06:09:34
+69,42,7,private/evidence/INC-2026-0042/EV-0069.jpg,image/jpeg,Photo of the animal's living area,2026-08-29 13:33:34
+70,44,3,private/evidence/INC-2026-0044/EV-0070.jpg,image/jpeg,Photo of the animal upon rescue,2026-09-05 10:05:17
+71,44,3,private/evidence/INC-2026-0044/EV-0071.jpg,image/jpeg,,2026-09-06 03:24:17
+72,44,6,private/evidence/INC-2026-0044/EV-0072.pdf,application/pdf,Rescue and turnover form,2026-09-06 06:12:17
+73,45,11,private/evidence/INC-2026-0045/EV-0073.png,image/png,Scanned photo from the complainant,2026-09-09 01:42:44
+74,45,5,private/evidence/INC-2026-0045/EV-0074.jpg,image/jpeg,Photo of the animal's living area,2026-09-10 02:42:44
+75,45,11,private/evidence/INC-2026-0045/EV-0075.jpg,image/jpeg,Photo of the animal's living area,2026-09-10 09:34:44
+76,46,3,private/evidence/INC-2026-0046/EV-0076.jpg,image/jpeg,Close-up photo of the animal's injuries,2026-09-26 04:12:31
+77,46,3,private/evidence/INC-2026-0046/EV-0077.jpg,image/jpeg,,2026-09-26 09:35:31
+78,46,3,private/evidence/INC-2026-0046/EV-0078.png,image/png,Screenshot of the online listing,2026-09-26 13:51:31
+79,46,6,private/evidence/INC-2026-0046/EV-0079.png,image/png,Scanned photo from the complainant,2026-09-27 08:42:31
+80,47,11,private/evidence/INC-2026-0047/EV-0080.jpg,image/jpeg,Close-up photo of the animal's injuries,2026-09-25 13:58:29
+81,47,11,private/evidence/INC-2026-0047/EV-0081.mp4,video/mp4,Phone video taken by a witness,2026-09-25 17:13:29
+82,48,6,private/evidence/INC-2026-0048/EV-0082.jpg,image/jpeg,Photo of the animal's living area,2026-09-26 11:04:30
+83,48,5,private/evidence/INC-2026-0048/EV-0083.pdf,application/pdf,Veterinary examination report,2026-09-26 13:32:30
+84,48,9,private/evidence/INC-2026-0048/EV-0084.png,image/png,Scanned photo from the complainant,2026-09-27 06:31:30
+85,49,6,private/evidence/INC-2026-0049/EV-0085.jpg,image/jpeg,,2026-10-02 12:46:01
+86,50,4,private/evidence/INC-2026-0050/EV-0086.mp4,video/mp4,Phone video taken by a witness,2026-10-11 11:55:12
+87,51,5,private/evidence/INC-2026-0051/EV-0087.pdf,application/pdf,Witness affidavit (scanned),2026-10-19 04:56:34
+88,51,3,private/evidence/INC-2026-0051/EV-0088.jpg,image/jpeg,Close-up photo of the animal's injuries,2026-10-20 06:46:34
+89,52,10,private/evidence/INC-2026-0052/EV-0089.mp4,video/mp4,CCTV footage from a nearby establishment,2026-10-21 22:12:28
+90,52,5,private/evidence/INC-2026-0052/EV-0090.pdf,application/pdf,Witness affidavit (scanned),2026-10-22 07:51:28
+91,53,4,private/evidence/INC-2026-0053/EV-0091.jpg,image/jpeg,Photo of the animal's living area,2026-10-28 07:36:05
+92,53,7,private/evidence/INC-2026-0053/EV-0092.jpg,image/jpeg,"Scene photo at Binondo, Manila",2026-10-30 00:18:05
+93,54,5,private/evidence/INC-2026-0054/EV-0093.jpg,image/jpeg,"Scene photo at Brgy. Santolan, Pasig",2026-11-02 20:52:27
+94,55,7,private/evidence/INC-2026-0055/EV-0094.png,image/png,Screenshot of the online listing,2026-11-02 11:23:33
+95,55,7,private/evidence/INC-2026-0055/EV-0095.jpg,image/jpeg,Close-up photo of the animal's injuries,2026-11-03 13:47:33
+96,56,10,private/evidence/INC-2026-0056/EV-0096.pdf,application/pdf,Barangay blotter copy,2026-11-07 01:25:24
+97,56,10,private/evidence/INC-2026-0056/EV-0097.pdf,application/pdf,Witness affidavit (scanned),2026-11-08 03:13:24
+98,57,5,private/evidence/INC-2026-0057/EV-0098.jpg,image/jpeg,Photo of the animal's living area,2026-11-09 03:55:29
+99,57,3,private/evidence/INC-2026-0057/EV-0099.pdf,application/pdf,Rescue and turnover form,2026-11-09 15:59:29
+100,58,11,private/evidence/INC-2026-0058/EV-0100.pdf,application/pdf,Witness affidavit (scanned),2026-11-09 03:06:37
+101,59,7,private/evidence/INC-2026-0059/EV-0101.jpg,image/jpeg,Photo of the animal upon rescue,2026-11-17 00:41:34
+102,59,10,private/evidence/INC-2026-0059/EV-0102.jpg,image/jpeg,Photo of the animal upon rescue,2026-11-17 01:35:34
+103,59,7,private/evidence/INC-2026-0059/EV-0103.jpg,image/jpeg,Close-up photo of the animal's injuries,2026-11-18 13:04:34
+104,59,10,private/evidence/INC-2026-0059/EV-0104.pdf,application/pdf,Rescue and turnover form,2026-11-18 15:39:34
+105,60,5,private/evidence/INC-2026-0060/EV-0105.mp4,video/mp4,CCTV footage from a nearby establishment,2026-11-22 12:54:55
+106,60,7,private/evidence/INC-2026-0060/EV-0106.jpg,image/jpeg,"Scene photo at Brgy. Bambang, Pasig",2026-11-23 14:37:55
