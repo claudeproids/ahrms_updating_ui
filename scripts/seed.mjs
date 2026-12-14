@@ -60,9 +60,9 @@ try {
     const exists = await client.query('SELECT 1 FROM "user" WHERE email = $1', [u.email])
     if (exists.rowCount) continue
     const id = crypto.randomUUID()
-    await client.query('INSERT INTO "user" (id, name, email, "emailVerified") VALUES ($1, $2, $3, true)', [id, u.full_name, u.email])
+    await client.query('INSERT INTO "user" (id, name, email, "emailVerified", "createdAt", "updatedAt") VALUES ($1, $2, $3, true, now(), now())', [id, u.full_name, u.email])
     await client.query(
-      'INSERT INTO account (id, "accountId", "providerId", "userId", password) VALUES ($1, $2, $3, $4, $5)',
+      'INSERT INTO account (id, "accountId", "providerId", "userId", password, "createdAt", "updatedAt") VALUES ($1, $2, $3, $4, $5, now(), now())',
       [crypto.randomUUID(), id, 'credential', id, hash],
     )
     created++
