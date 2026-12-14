@@ -41,7 +41,7 @@ export async function createIncident(_prev: CreateIncidentState, formData: FormD
 
   const offenseTypeId = Number(formData.get('offenseTypeId'))
   const incidentDate = text(formData.get('incidentDate'), 10)
-  const location = text(formData.get('location'), 255)
+  const location = text(formData.get('location'), 1000)
   const description = text(formData.get('description'), 5000)
   const species = text(formData.get('species'), 50)
   const animalName = text(formData.get('animalName'), 100)
@@ -57,6 +57,7 @@ export async function createIncident(_prev: CreateIncidentState, formData: FormD
     fieldErrors.incidentDate = 'The incident date cannot be in the future.'
   }
   if (location.length < 5) fieldErrors.location = 'Describe where it happened (at least 5 characters).'
+  else if (location.length > 100) fieldErrors.location = 'Keep the location under 100 characters.'
   if (description.length < 20) fieldErrors.description = 'Add a narrative of at least 20 characters.'
   if (animalName && !species) fieldErrors.species = 'Add the species for the named animal.'
   if (Object.keys(fieldErrors).length) return { fieldErrors }
