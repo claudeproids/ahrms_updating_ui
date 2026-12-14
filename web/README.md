@@ -16,13 +16,13 @@ No email provider is connected: password-reset links are only printed to the ser
 
 ## Database setup (PostgreSQL)
 
-The upstream SQL is MySQL, so this repo carries a PostgreSQL translation with the same tables and columns.
+The upstream SQL is MySQL, so this app carries a PostgreSQL translation with the same tables and columns.
+Run these from the `web/` folder; the CSVs are the repo's own `data/csv/`.
 
 ```bash
-git clone https://github.com/ybargs/ahrms_updating_ui /tmp/ahrms-src
 psql "$DATABASE_URL" -f scripts/schema.sql                 # AHRMS tables
 node scripts/migrate-auth.mjs                              # Better Auth tables: user, session, account, verification
-SEED_DIR=/tmp/ahrms-src/data/csv DEMO_PASSWORD='AhrmsDemo!2026' node scripts/seed.mjs
+SEED_DIR=../data/csv DEMO_PASSWORD='<choose-a-password>' node scripts/seed.mjs
 ```
 
 The seed gives every seeded staff member a login with `DEMO_PASSWORD`, for example
@@ -38,5 +38,5 @@ pnpm typecheck
 pnpm test        # rebuilds TEST_DATABASE_URL (default postgres://postgres@localhost:5433/ahrms_test) from the schema and CSVs
 ```
 
-Tests need a reachable PostgreSQL and the upstream CSVs (`SEED_DIR`, default `/tmp/ahrms-src/data/csv`).
+Tests need a reachable PostgreSQL and the upstream CSVs (`SEED_DIR=../data/csv` when run from `web/`; the default is `/tmp/ahrms-src/data/csv`).
 `next build` skips type errors (`next.config.mjs`), so run `pnpm typecheck` before shipping.
