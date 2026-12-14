@@ -1,9 +1,11 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterAll, afterEach, describe, expect, it, vi } from 'vitest'
+import { resetDb } from '../helpers/reset'
 import { pool } from '@/lib/db'
 import { asRole } from '../helpers/session'
 import { createStaff, updateOwnName } from '@/app/actions/users'
 
 afterEach(() => vi.restoreAllMocks())
+afterAll(resetDb)
 
 describe('createStaff', () => {
   it('creates a staff record with a credential login when an admin asks', async () => {

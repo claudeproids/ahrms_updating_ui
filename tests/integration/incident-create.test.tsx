@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterAll, afterEach, describe, expect, it, vi } from 'vitest'
+import { resetDb } from '../helpers/reset'
 import { pool } from '@/lib/db'
 import { createIncident } from '@/app/actions/incidents'
 import NewIncidentPage from '@/app/(app)/incidents/new/page'
@@ -6,6 +7,7 @@ import { asRole } from '../helpers/session'
 import { render } from '../helpers/render'
 
 afterEach(() => vi.restoreAllMocks())
+afterAll(resetDb)
 
 function form(over: Record<string, string> = {}) {
   const fd = new FormData()
