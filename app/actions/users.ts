@@ -42,7 +42,7 @@ export async function createStaff(input: {
 
   const ctx = await auth.$context
   const hash = await ctx.password.hash(input.temporaryPassword)
-  const created = await ctx.internalAdapter.createUser({ email, name: fullName, emailVerified: true })
+  const created = await ctx.internalAdapter.createUser({ email, name: fullName, emailVerified: true }, { method: 'admin' })
   await ctx.internalAdapter.linkAccount({ userId: created.id, providerId: 'credential', accountId: created.id, password: hash })
   const [row] = await db
     .insert(users)

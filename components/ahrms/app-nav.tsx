@@ -114,7 +114,7 @@ export function Sidebar({ items, me }: { items: NavItem[]; me: Me }) {
         <NavLinks items={items} />
       </nav>
       <div className="flex flex-col gap-3 rounded-xl border border-sidebar-border p-3">
-        <Link href="/profile" className="flex items-center gap-3 rounded-lg">
+        <Link href="/account" className="flex items-center gap-3 rounded-lg">
           <span className="flex size-9 items-center justify-center rounded-full bg-sidebar-primary text-sm font-semibold text-sidebar-primary-foreground">
             {me.initials}
           </span>
@@ -190,7 +190,7 @@ export function TopBar({ items, me }: { items: NavItem[]; me: Me }) {
             </DropdownMenuLabel>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem render={<Link href="/profile" />}>
+          <DropdownMenuItem render={<Link href="/account" />}>
             <UserRound aria-hidden />
             Profile &amp; settings
           </DropdownMenuItem>
