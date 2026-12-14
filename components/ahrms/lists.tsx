@@ -54,6 +54,9 @@ export type ActivityItem = {
   incidentNo?: string | null
 }
 
+// Actions that describe the person themselves, so naming the record ("account") would read oddly.
+const SELF_ACTIONS = new Set(['LOGIN', 'PASSWORD_CHANGED', 'PASSWORD_RESET_REQUESTED'])
+
 /** Audit-backed activity feed. Incident entries link to the case. */
 export function ActivityList({ items, showDetails = false }: { items: ActivityItem[]; showDetails?: boolean }) {
   return (
@@ -66,7 +69,7 @@ export function ActivityList({ items, showDetails = false }: { items: ActivityIt
             <Link href={`/incidents/${a.entityId}`} className="font-mono font-semibold text-primary underline-offset-4 hover:underline">
               {a.incidentNo ?? `#${a.entityId}`}
             </Link>
-          ) : (
+          ) : SELF_ACTIONS.has(a.action) ? null : (
             <span>{entity.toLowerCase()}</span>
           )
         const details = showDetails ? describeDetails(a.details) : ''

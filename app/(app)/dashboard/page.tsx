@@ -79,7 +79,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         ))}
       />
 
-      <section aria-label="Case counts" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section aria-label="Case counts" className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="New reports" value={counts.REPORTED} hint="Awaiting triage" href="/incidents?status=REPORTED" tone="brand" />
         <StatCard
           label="Under investigation"
@@ -105,7 +105,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       </section>
 
       <div className="grid gap-6 lg:grid-cols-5">
-        <div className="flex flex-col gap-6 lg:col-span-3">
+        <div className="flex min-w-0 flex-col gap-6 lg:col-span-3">
           {has('newReports') ? (
             <Panel
               id="triage"
@@ -221,7 +221,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
         <Panel
           id="activity"
-          className="lg:col-span-2 lg:self-start"
+          className="min-w-0 lg:col-span-2 lg:self-start"
           title={seesAllActivity ? 'Recent activity' : 'Your recent activity'}
           description={seesAllActivity ? 'Changes across all cases, newest first.' : 'What you have recorded lately.'}
           action={seesAllActivity ? <PanelLink href="/audit">Audit log</PanelLink> : undefined}

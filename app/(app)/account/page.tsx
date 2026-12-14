@@ -17,7 +17,7 @@ export default async function AccountPage() {
     <>
       <PageHeader eyebrow="Account" title="Your account" description="Your role, your organization and the work recorded under your name." />
 
-      <section aria-label="Your contributions" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section aria-label="Your contributions" className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Incidents reported" value={c.reported} />
         <StatCard label="Evidence added" value={c.evidence} />
         <StatCard label="Disputes filed" value={c.disputesFiled} />
@@ -25,7 +25,7 @@ export default async function AccountPage() {
       </section>
 
       <div className="grid gap-6 lg:grid-cols-5">
-        <Panel id="profile" className="lg:col-span-2 lg:self-start" title="Profile" description="Only an administrator can change your role, organization or email.">
+        <Panel id="profile" className="min-w-0 lg:col-span-2 lg:self-start" title="Profile" description="Only an administrator can change your role, organization or email.">
           <dl className="flex flex-col gap-4 text-sm">
             <div className="flex flex-col gap-1">
               <dt className="text-xs font-medium text-muted-foreground">Role</dt>
@@ -61,7 +61,7 @@ export default async function AccountPage() {
           </dl>
         </Panel>
 
-        <div className="flex flex-col gap-6 lg:col-span-3">
+        <div className="flex min-w-0 flex-col gap-6 lg:col-span-3">
           <Panel id="name" title="Your name">
             <NameForm fullName={me.fullName} />
           </Panel>

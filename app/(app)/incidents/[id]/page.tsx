@@ -130,7 +130,7 @@ export default async function IncidentPage({ params, searchParams }: Props) {
       </header>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="flex flex-col gap-6 lg:col-span-2">
+        <div className="flex min-w-0 flex-col gap-6 lg:col-span-2">
           <Panel id="narrative" title="Narrative">
             <p className="leading-relaxed whitespace-pre-line text-foreground">{incident.description}</p>
             {incident.offenseDescription ? (
@@ -289,7 +289,7 @@ export default async function IncidentPage({ params, searchParams }: Props) {
           </Panel>
         </div>
 
-        <div className="flex flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-6">
           {mayChangeStatus ? (
             <Panel id="status" title="Case status" description={`Currently ${STATUS_LABEL[incident.status]?.toLowerCase() ?? incident.status}.`}>
               {targets.length ? (
