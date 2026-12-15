@@ -28,12 +28,12 @@ export async function fileDispute(incidentOffenderId: number, reason: string): P
   const [row] = await db
     .insert(disputes)
     .values({ incidentOffenderId, submittedBy: staff.userId, disputeStatus: 'Submitted', reason: clean, submittedAt: manilaNow })
-    .returning({ id: disputes.disputeId })
+    .$returningId()
   await writeAudit({
     userId: staff.userId,
     action: 'CREATE',
     entityType: 'disputes',
-    entityId: row.id,
+    entityId: row.disputeId,
     details: { incident_id: link.incidentId },
   })
   revalidatePath(`/incidents/${link.incidentId}`)
@@ -45,12 +45,11 @@ export async function fileDispute(incidentOffenderId: number, reason: string): P
 export async function startDisputeReview(disputeId: number): Promise<ActionResult> {
   const staff = await authorize('reviewDispute')
   if (!staff) return { ok: false, error: 'Only reviewers can review disputes.' }
-  const updated = await db
+  const [updated] = await db
     .update(disputes)
     .set({ disputeStatus: 'Under Review', reviewedBy: staff.userId })
     .where(and(eq(disputes.disputeId, disputeId), eq(disputes.disputeStatus, 'Submitted')))
-    .returning({ id: disputes.disputeId, link: disputes.incidentOffenderId })
-  if (!updated.length) return { ok: false, error: 'This dispute is no longer awaiting review.' }
+  if (!updated.affectedRows) return { ok: false, error: 'This dispute is no longer awaiting review.' }
   await writeAudit({
     userId: staff.userId,
     action: 'UPDATE',
@@ -69,16 +68,16 @@ export async function resolveDispute(disputeId: number, decision: string, resolu
   if (!(DISPUTE_DECISIONS as string[]).includes(decision)) return { ok: false, error: 'Choose a decision.' }
   const clean = resolution.trim().slice(0, 2000)
   if (clean.length < 20) return { ok: false, error: 'Write a resolution of at least 20 characters.' }
-  const updated = await db
+  const [updated] = await db
     .update(disputes)
     .set({ disputeStatus: decision, resolution: clean, reviewedBy: staff.userId, reviewedAt: manilaNow })
     .where(and(eq(disputes.disputeId, disputeId), inArray(disputes.disputeStatus, OPEN_DISPUTE_STATUSES)))
-    .returning({ link: disputes.incidentOffenderId })
-  if (!updated.length) return { ok: false, error: 'This dispute has already been decided.' }
+  if (!updated.affectedRows) return { ok: false, error: 'This dispute has already been decided.' }
   const [link] = await db
     .select({ incidentId: incidentOffenders.incidentId })
-    .from(incidentOffenders)
-    .where(eq(incidentOffenders.incidentOffenderId, updated[0].link))
+    .from(disputes)
+    .innerJoin(incidentOffenders, eq(incidentOffenders.incidentOffenderId, disputes.incidentOffenderId))
+    .where(eq(disputes.disputeId, disputeId))
   await writeAudit({
     userId: staff.userId,
     action: 'UPDATE',

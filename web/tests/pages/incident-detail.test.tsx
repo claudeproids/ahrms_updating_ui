@@ -1,5 +1,5 @@
 import { afterAll, afterEach, describe, expect, it, vi } from 'vitest'
-import pg from 'pg'
+import mysql, { type RowDataPacket } from 'mysql2/promise'
 import IncidentPage from '@/app/(app)/incidents/[id]/page'
 import { updateIncidentStatus } from '@/app/actions/incidents'
 import { asRole } from '../helpers/session'
@@ -72,29 +72,29 @@ describe('updateIncidentStatus', () => {
   it('reports a conflict when the case changed while the officer was working', async () => {
     await asRole('POLICE_OFFICER')
     // Another user holds the case row, then moves it on while this officer's change waits.
-    const other = new pg.Client({ connectionString: process.env.DATABASE_URL })
-    await other.connect()
-    const { rows } = await other.query(`select incident_id from incidents where status = 'REPORTED' order by incident_id limit 1`)
+    const other = await mysql.createConnection({ uri: process.env.DATABASE_URL })
+    const [rows] = await other.query<RowDataPacket[]>(
+      `select incident_id from incidents where status = 'REPORTED' order by incident_id limit 1`,
+    )
     const id = rows[0].incident_id as number
-    await other.query('begin')
-    await other.query('select 1 from incidents where incident_id = $1 for update', [id])
+    await other.beginTransaction()
+    await other.query('select 1 from incidents where incident_id = ? for update', [id])
     const pending = updateIncidentStatus(id, 'UNDER_INVESTIGATION', '')
     await new Promise((r) => setTimeout(r, 300))
-    await other.query(`update incidents set status = 'DISMISSED' where incident_id = $1`, [id])
-    await other.query('commit')
+    await other.query(`update incidents set status = 'DISMISSED' where incident_id = ?`, [id])
+    await other.commit()
     await other.end()
     expect(await pending).toEqual({
       ok: false,
       error: 'This case changed while you were working. Refresh and try again.',
     })
-    const check = new pg.Client({ connectionString: process.env.DATABASE_URL })
-    await check.connect()
-    const audit = await check.query(
-      `select count(*)::int as n from audit_logs where entity_type = 'incidents' and entity_id = $1 and details_json->>'to_status' = 'UNDER_INVESTIGATION'`,
+    const check = await mysql.createConnection({ uri: process.env.DATABASE_URL })
+    const [audit] = await check.query<RowDataPacket[]>(
+      `select count(*) as n from audit_logs where entity_type = 'incidents' and entity_id = ? and json_unquote(json_extract(details_json, '$.to_status')) = 'UNDER_INVESTIGATION'`,
       [String(id)],
     )
     await check.end()
-    expect(audit.rows[0].n).toBe(0)
+    expect(audit[0].n).toBe(0)
   })
 
   it('requires a reason to reopen a closed case', async () => {

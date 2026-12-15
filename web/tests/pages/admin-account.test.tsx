@@ -1,3 +1,4 @@
+import type { RowDataPacket } from 'mysql2'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { pool } from '@/lib/db'
 import StaffPage from '@/app/(app)/admin/users/page'
@@ -27,8 +28,8 @@ describe('/admin/users', () => {
 describe('/account', () => {
   it('shows role, organization and the person’s own contribution counts', async () => {
     await asRole('SHELTER_STAFF')
-    const { rows } = await pool.query(
-      `select (select count(*)::int from incidents where reported_by = 8) as reported, (select count(*)::int from evidence where uploaded_by = 8) as evidence`,
+    const [rows] = await pool.query<RowDataPacket[]>(
+      `select (select count(*) from incidents where reported_by = 8) as reported, (select count(*) from evidence where uploaded_by = 8) as evidence`,
     )
     const { text } = render(await AccountPage())
     expect(text).toContain('Shelter staff')

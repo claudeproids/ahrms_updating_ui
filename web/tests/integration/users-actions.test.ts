@@ -18,8 +18,8 @@ describe('createStaff', () => {
       temporaryPassword: 'Temporary!2026',
     })
     expect(result).toEqual({ ok: true, message: expect.stringContaining('Test Officer') })
-    const { rows } = await pool.query(
-      `select a."providerId" from "user" u join account a on a."userId" = u.id where u.email = 'test.officer@ahrms.test'`,
+    const [rows] = await pool.query(
+      "select a.providerId from `user` u join account a on a.userId = u.id where u.email = 'test.officer@ahrms.test'",
     )
     expect(rows).toEqual([{ providerId: 'credential' }])
   })

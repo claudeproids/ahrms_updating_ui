@@ -55,8 +55,8 @@ describe('createIncident', () => {
     }
     const match = redirect.match(/^REDIRECT:\/incidents\/(\d+)\?created=1$/)
     expect(match).not.toBeNull()
-    const { rows } = await pool.query(
-      `select action, user_id from audit_logs where entity_type = 'incidents' and entity_id = $1`,
+    const [rows] = await pool.query(
+      `select action, user_id from audit_logs where entity_type = 'incidents' and entity_id = ?`,
       [match![1]],
     )
     expect(rows).toEqual([{ action: 'CREATE', user_id: 8 }])

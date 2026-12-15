@@ -47,8 +47,8 @@ export async function createStaff(input: {
   const [row] = await db
     .insert(users)
     .values({ role: input.role, organizationName: organizationName || null, fullName, email, passwordHash: hash, createdAt: manilaNow })
-    .returning({ id: users.userId })
-  await writeAudit({ userId: admin.userId, action: 'CREATE', entityType: 'users', entityId: row.id, details: { role: input.role } })
+    .$returningId()
+  await writeAudit({ userId: admin.userId, action: 'CREATE', entityType: 'users', entityId: row.userId, details: { role: input.role } })
   revalidatePath('/admin/users')
   return { ok: true, message: `Account created for ${fullName}. Share the temporary password securely.` }
 }
@@ -77,7 +77,7 @@ export async function updateStaff(
 
   if (target.isActive && !input.isActive) {
     const authId = await authUserIdFor(target.email)
-    if (authId) await pool.query('DELETE FROM session WHERE "userId" = $1', [authId])
+    if (authId) await pool.query("DELETE FROM session WHERE `userId` = ?", [authId])
   }
   const action = target.isActive !== input.isActive ? (input.isActive ? 'ACTIVATE' : 'DEACTIVATE') : 'UPDATE'
   await writeAudit({
@@ -102,7 +102,7 @@ export async function resetStaffPassword(userId: number, temporaryPassword: stri
   const ctx = await auth.$context
   const hash = await ctx.password.hash(temporaryPassword)
   await ctx.internalAdapter.updatePassword(authId, hash)
-  await pool.query('DELETE FROM session WHERE "userId" = $1', [authId])
+  await pool.query("DELETE FROM session WHERE `userId` = ?", [authId])
   await db.update(users).set({ passwordHash: hash, updatedAt: manilaNow }).where(eq(users.userId, userId))
   await writeAudit({ userId: admin.userId, action: 'UPDATE', entityType: 'users', entityId: userId, details: { password: 'reset by administrator' } })
   return { ok: true, message: `Temporary password set for ${target.fullName}. Their other sessions were signed out.` }
@@ -154,8 +154,8 @@ export async function createOffender(input: {
       birthDate,
       address: input.address.trim().slice(0, 255) || null,
     })
-    .returning({ id: offenders.offenderId })
-  await writeAudit({ userId: staff.userId, action: 'CREATE', entityType: 'offenders', entityId: row.id })
+    .$returningId()
+  await writeAudit({ userId: staff.userId, action: 'CREATE', entityType: 'offenders', entityId: row.offenderId })
   revalidatePath('/offenders')
   return { ok: true, message: `${firstName} ${lastName} added to the registry.` }
 }

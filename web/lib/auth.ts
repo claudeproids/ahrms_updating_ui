@@ -1,19 +1,21 @@
 import { betterAuth } from 'better-auth'
 import crypto from 'node:crypto'
+import type { RowDataPacket } from 'mysql2'
 import { pool } from '@/lib/db'
 
 async function findStaff(betterAuthUserId: string) {
-  const { rows } = await pool.query<{ user_id: number; is_active: boolean }>(
-    'SELECT s.user_id, s.is_active FROM users s JOIN "user" u ON lower(u.email) = lower(s.email) WHERE u.id = $1',
+  const [rows] = await pool.query<(RowDataPacket & { user_id: number; is_active: number })[]>(
+    'SELECT s.user_id, s.is_active FROM users s JOIN `user` u ON lower(u.email) = lower(s.email) WHERE u.id = ?',
     [betterAuthUserId],
   )
-  return rows[0] ?? null
+  const row = rows[0]
+  return row ? { user_id: row.user_id, is_active: Boolean(row.is_active) } : null
 }
 
 async function audit(userId: number | null, action: string, details: Record<string, unknown>) {
   await pool.query(
     `INSERT INTO audit_logs (user_id, action, entity_type, entity_id, logged_at, request_id, details_json)
-     VALUES ($1, $2, 'users', $3, now() AT TIME ZONE 'Asia/Manila', $4, $5)`,
+     VALUES (?, ?, 'users', ?, UTC_TIMESTAMP() + INTERVAL 8 HOUR, ?, ?)`,
     [userId, action, userId ? String(userId) : null, crypto.randomBytes(8).toString('hex'), JSON.stringify(details)],
   )
 }
@@ -55,7 +57,7 @@ export const auth = betterAuth({
         async after(session) {
           const staff = await findStaff(session.userId)
           if (!staff) return
-          await pool.query(`UPDATE users SET last_login_at = now() AT TIME ZONE 'Asia/Manila' WHERE user_id = $1`, [
+          await pool.query('UPDATE users SET last_login_at = UTC_TIMESTAMP() + INTERVAL 8 HOUR WHERE user_id = ?', [
             staff.user_id,
           ])
           await audit(staff.user_id, 'LOGIN', { result: 'success' })

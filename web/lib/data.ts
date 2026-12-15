@@ -1,5 +1,5 @@
-import { and, asc, count, desc, eq, ilike, inArray, isNull, or, sql, type SQL } from 'drizzle-orm'
-import { alias } from 'drizzle-orm/pg-core'
+import { and, asc, count, desc, eq, inArray, isNull, like as sqlLike, or, sql, type SQL } from 'drizzle-orm'
+import { alias } from 'drizzle-orm/mysql-core'
 import { db } from '@/lib/db'
 import {
   auditLogs,
@@ -33,8 +33,8 @@ export async function getOffenseTypeUsage() {
       name: offenseTypes.name,
       description: offenseTypes.description,
       severityLevel: offenseTypes.severityLevel,
-      total: sql<number>`count(${incidents.incidentId})::int`,
-      open: sql<number>`count(*) filter (where ${incidents.status} in ('REPORTED','UNDER_INVESTIGATION'))::int`,
+      total: sql<number>`cast(count(${incidents.incidentId}) as signed)`,
+      open: sql<number>`cast(coalesce(sum(${incidents.status} in ('REPORTED','UNDER_INVESTIGATION')), 0) as signed)`,
     })
     .from(offenseTypes)
     .leftJoin(incidents, eq(incidents.offenseTypeId, offenseTypes.offenseTypeId))
@@ -60,9 +60,9 @@ export async function listIncidents(f: IncidentFilters) {
   if (q) {
     conditions.push(
       or(
-        ilike(incidents.incidentNo, like(q)),
-        ilike(incidents.location, like(q)),
-        ilike(incidents.description, like(q)),
+        sqlLike(incidents.incidentNo, like(q)),
+        sqlLike(incidents.location, like(q)),
+        sqlLike(incidents.description, like(q)),
       ),
     )
   }
@@ -98,8 +98,8 @@ export async function listIncidents(f: IncidentFilters) {
         offenseType: offenseTypes.name,
         severity: offenseTypes.severityLevel,
         reporterName: reporter.fullName,
-        animalCount: sql<number>`(select count(*)::int from incident_animals a where a.incident_id = ${incidents.incidentId})`,
-        openDisputes: sql<number>`(select count(*)::int from disputes d join incident_offenders l on l.incident_offender_id = d.incident_offender_id where l.incident_id = ${incidents.incidentId} and d.dispute_status in ('Submitted','Under Review'))`,
+        animalCount: sql<number>`(select count(*) from incident_animals a where a.incident_id = ${incidents.incidentId})`,
+        openDisputes: sql<number>`(select count(*) from disputes d join incident_offenders l on l.incident_offender_id = d.incident_offender_id where l.incident_id = ${incidents.incidentId} and d.dispute_status in ('Submitted','Under Review'))`,
       })
       .from(incidents)
       .innerJoin(offenseTypes, eq(offenseTypes.offenseTypeId, incidents.offenseTypeId))
@@ -224,7 +224,7 @@ export async function getIncidentDetail(id: number) {
       .where(
         or(
           and(eq(auditLogs.entityType, 'incidents'), eq(auditLogs.entityId, String(id))),
-          sql`${auditLogs.detailsJson}->>'incident_id' = ${String(id)}`,
+          sql`json_unquote(json_extract(${auditLogs.detailsJson}, '$.incident_id')) = ${String(id)}`,
         ),
       )
       .orderBy(desc(auditLogs.loggedAt))
@@ -269,8 +269,8 @@ export async function getDisputeCounts() {
 export async function getStaffCounts() {
   const [row] = await db
     .select({
-      active: sql<number>`count(*) filter (where ${users.isActive})::int`,
-      inactive: sql<number>`count(*) filter (where not ${users.isActive})::int`,
+      active: sql<number>`cast(coalesce(sum(${users.isActive} = 1), 0) as signed)`,
+      inactive: sql<number>`cast(coalesce(sum(${users.isActive} = 0), 0) as signed)`,
     })
     .from(users)
   return row
@@ -287,7 +287,7 @@ export async function getRecentActivity(opts: { userId?: number; limit?: number 
       details: auditLogs.detailsJson,
       actorName: actor.fullName,
       actorRole: actor.role,
-      incidentNo: sql<string | null>`(select i.incident_no from incidents i where ${auditLogs.entityType} = 'incidents' and i.incident_id::text = ${auditLogs.entityId})`,
+      incidentNo: sql<string | null>`(select i.incident_no from incidents i where ${auditLogs.entityType} = 'incidents' and cast(i.incident_id as char) = ${auditLogs.entityId})`,
     })
     .from(auditLogs)
     .leftJoin(actor, eq(actor.userId, auditLogs.userId))
@@ -439,17 +439,17 @@ export async function listOffenders(q?: string) {
       sex: offenders.sex,
       birthDate: offenders.birthDate,
       address: offenders.address,
-      incidentCount: sql<number>`(select count(*)::int from incident_offenders l where l.offender_id = ${offenders.offenderId})`,
-      lastIncident: sql<string | null>`(select max(i.incident_date)::text from incident_offenders l join incidents i on i.incident_id = l.incident_id where l.offender_id = ${offenders.offenderId})`,
+      incidentCount: sql<number>`(select count(*) from incident_offenders l where l.offender_id = ${offenders.offenderId})`,
+      lastIncident: sql<string | null>`(select date_format(max(i.incident_date), '%Y-%m-%d') from incident_offenders l join incidents i on i.incident_id = l.incident_id where l.offender_id = ${offenders.offenderId})`,
     })
     .from(offenders)
     .where(
       term
         ? or(
-            ilike(offenders.firstName, like(term)),
-            ilike(offenders.lastName, like(term)),
-            ilike(offenders.alias, like(term)),
-            ilike(offenders.address, like(term)),
+            sqlLike(offenders.firstName, like(term)),
+            sqlLike(offenders.lastName, like(term)),
+            sqlLike(offenders.alias, like(term)),
+            sqlLike(offenders.address, like(term)),
           )
         : undefined,
     )
@@ -499,10 +499,10 @@ export async function listStaff() {
 export async function getStaffContribution(userId: number) {
   const [row] = await db
     .select({
-      reported: sql<number>`(select count(*)::int from incidents where reported_by = ${userId})`,
-      evidence: sql<number>`(select count(*)::int from evidence where uploaded_by = ${userId})`,
-      disputesFiled: sql<number>`(select count(*)::int from disputes where submitted_by = ${userId})`,
-      disputesReviewed: sql<number>`(select count(*)::int from disputes where reviewed_by = ${userId})`,
+      reported: sql<number>`(select count(*) from incidents where reported_by = ${userId})`,
+      evidence: sql<number>`(select count(*) from evidence where uploaded_by = ${userId})`,
+      disputesFiled: sql<number>`(select count(*) from disputes where submitted_by = ${userId})`,
+      disputesReviewed: sql<number>`(select count(*) from disputes where reviewed_by = ${userId})`,
     })
     .from(sql`(select 1) as one`)
   return row

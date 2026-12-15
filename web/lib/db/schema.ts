@@ -3,121 +3,128 @@ import {
   boolean,
   char,
   date,
-  integer,
-  jsonb,
-  pgTable,
-  smallint,
+  customType,
+  datetime,
+  int,
+  mysqlTable,
   text,
-  timestamp,
+  tinyint,
   varchar,
-} from 'drizzle-orm/pg-core'
+} from 'drizzle-orm/mysql-core'
 
 // ---- Better Auth tables (camelCase columns are Better Auth defaults) ----
-export const user = pgTable('user', {
-  id: text('id').primaryKey(),
+export const user = mysqlTable('user', {
+  id: varchar('id', { length: 36 }).primaryKey(),
   name: text('name').notNull(),
-  email: text('email').notNull().unique(),
+  email: varchar('email', { length: 255 }).notNull().unique(),
   emailVerified: boolean('emailVerified').notNull().default(false),
   image: text('image'),
-  createdAt: timestamp('createdAt').notNull().defaultNow(),
-  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+  createdAt: datetime('createdAt').notNull(),
+  updatedAt: datetime('updatedAt').notNull(),
 })
 
 // ---- AHRMS tables (mirrors github.com/ybargs/ahrms_updating_ui sql/01_schema.sql) ----
 // Timestamps are stored without time zone in Philippine local time, so they are read as strings.
-const ts = (name: string) => timestamp(name, { mode: 'string' })
+// MariaDB (XAMPP) stores JSON as LONGTEXT and hands it back as a string; MySQL 8 hands back an object.
+const jsonText = customType<{ data: Record<string, unknown> | null; driverData: string | object | null }>({
+  dataType: () => 'json',
+  toDriver: (value) => JSON.stringify(value),
+  fromDriver: (value) => (typeof value === 'string' ? JSON.parse(value) : (value as Record<string, unknown> | null)),
+})
 
-export const users = pgTable('users', {
-  userId: integer('user_id').primaryKey().generatedByDefaultAsIdentity(),
-  role: varchar('role').notNull(),
-  organizationName: varchar('organization_name'),
-  fullName: varchar('full_name').notNull(),
-  email: varchar('email').notNull(),
-  passwordHash: varchar('password_hash').notNull(),
+const ts = (name: string) => datetime(name, { mode: 'string' })
+
+export const users = mysqlTable('users', {
+  userId: int('user_id').primaryKey().autoincrement(),
+  role: varchar('role', { length: 30 }).notNull(),
+  organizationName: varchar('organization_name', { length: 100 }),
+  fullName: varchar('full_name', { length: 100 }).notNull(),
+  email: varchar('email', { length: 100 }).notNull(),
+  passwordHash: varchar('password_hash', { length: 255 }).notNull(),
   isActive: boolean('is_active').notNull().default(true),
   createdAt: ts('created_at').notNull(),
   updatedAt: ts('updated_at'),
   lastLoginAt: ts('last_login_at'),
 })
 
-export const offenders = pgTable('offenders', {
-  offenderId: integer('offender_id').primaryKey().generatedByDefaultAsIdentity(),
-  firstName: varchar('first_name').notNull(),
-  middleName: varchar('middle_name'),
-  lastName: varchar('last_name').notNull(),
-  alias: varchar('alias'),
+export const offenders = mysqlTable('offenders', {
+  offenderId: int('offender_id').primaryKey().autoincrement(),
+  firstName: varchar('first_name', { length: 100 }).notNull(),
+  middleName: varchar('middle_name', { length: 100 }),
+  lastName: varchar('last_name', { length: 100 }).notNull(),
+  alias: varchar('alias', { length: 100 }),
   birthDate: date('birth_date', { mode: 'string' }),
   sex: char('sex', { length: 1 }),
-  address: varchar('address'),
+  address: varchar('address', { length: 250 }),
 })
 
-export const offenseTypes = pgTable('offense_types', {
-  offenseTypeId: integer('offense_type_id').primaryKey().generatedByDefaultAsIdentity(),
-  name: varchar('name').notNull(),
+export const offenseTypes = mysqlTable('offense_types', {
+  offenseTypeId: int('offense_type_id').primaryKey().autoincrement(),
+  name: varchar('name', { length: 100 }).notNull(),
   description: text('description'),
-  severityLevel: smallint('severity_level').notNull(),
+  severityLevel: tinyint('severity_level').notNull(),
 })
 
-export const incidents = pgTable('incidents', {
-  incidentId: integer('incident_id').primaryKey().generatedByDefaultAsIdentity(),
-  incidentNo: varchar('incident_no').notNull(),
-  reportedBy: integer('reported_by').notNull(),
-  offenseTypeId: integer('offense_type_id').notNull(),
+export const incidents = mysqlTable('incidents', {
+  incidentId: int('incident_id').primaryKey().autoincrement(),
+  incidentNo: varchar('incident_no', { length: 15 }).notNull(),
+  reportedBy: int('reported_by').notNull(),
+  offenseTypeId: int('offense_type_id').notNull(),
   incidentDate: date('incident_date', { mode: 'string' }).notNull(),
-  location: varchar('location').notNull(),
+  location: varchar('location', { length: 100 }).notNull(),
   description: text('description').notNull(),
-  status: varchar('status').notNull(),
+  status: varchar('status', { length: 30 }).notNull(),
   createdAt: ts('created_at').notNull(),
   updatedAt: ts('updated_at'),
 })
 
-export const incidentOffenders = pgTable('incident_offenders', {
-  incidentOffenderId: integer('incident_offender_id').primaryKey().generatedByDefaultAsIdentity(),
-  incidentId: integer('incident_id').notNull(),
-  offenderId: integer('offender_id').notNull(),
-  role: varchar('role').notNull(),
-  outcome: varchar('outcome'),
+export const incidentOffenders = mysqlTable('incident_offenders', {
+  incidentOffenderId: int('incident_offender_id').primaryKey().autoincrement(),
+  incidentId: int('incident_id').notNull(),
+  offenderId: int('offender_id').notNull(),
+  role: varchar('role', { length: 30 }).notNull(),
+  outcome: varchar('outcome', { length: 100 }),
 })
 
-export const incidentAnimals = pgTable('incident_animals', {
-  incidentAnimalId: integer('incident_animal_id').primaryKey().generatedByDefaultAsIdentity(),
-  incidentId: integer('incident_id').notNull(),
-  species: varchar('species').notNull(),
-  name: varchar('name'),
-  conditionOutcome: varchar('condition_outcome'),
+export const incidentAnimals = mysqlTable('incident_animals', {
+  incidentAnimalId: int('incident_animal_id').primaryKey().autoincrement(),
+  incidentId: int('incident_id').notNull(),
+  species: varchar('species', { length: 60 }).notNull(),
+  name: varchar('name', { length: 100 }),
+  conditionOutcome: varchar('condition_outcome', { length: 100 }),
 })
 
-export const evidence = pgTable('evidence', {
-  evidenceId: integer('evidence_id').primaryKey().generatedByDefaultAsIdentity(),
-  incidentId: integer('incident_id').notNull(),
-  uploadedBy: integer('uploaded_by').notNull(),
-  sourceLink: varchar('source_link').notNull(),
-  mediaType: varchar('media_type').notNull(),
-  caption: varchar('caption'),
+export const evidence = mysqlTable('evidence', {
+  evidenceId: int('evidence_id').primaryKey().autoincrement(),
+  incidentId: int('incident_id').notNull(),
+  uploadedBy: int('uploaded_by').notNull(),
+  sourceLink: varchar('source_link', { length: 500 }).notNull(),
+  mediaType: varchar('media_type', { length: 100 }).notNull(),
+  caption: varchar('caption', { length: 500 }),
   uploadedAt: ts('uploaded_at').notNull(),
 })
 
-export const disputes = pgTable('disputes', {
-  disputeId: integer('dispute_id').primaryKey().generatedByDefaultAsIdentity(),
-  incidentOffenderId: integer('incident_offender_id').notNull(),
-  submittedBy: integer('submitted_by').notNull(),
-  reviewedBy: integer('reviewed_by'),
-  disputeStatus: varchar('dispute_status').notNull(),
+export const disputes = mysqlTable('disputes', {
+  disputeId: int('dispute_id').primaryKey().autoincrement(),
+  incidentOffenderId: int('incident_offender_id').notNull(),
+  submittedBy: int('submitted_by').notNull(),
+  reviewedBy: int('reviewed_by'),
+  disputeStatus: varchar('dispute_status', { length: 30 }).notNull(),
   reason: text('reason').notNull(),
   resolution: text('resolution'),
   submittedAt: ts('submitted_at').notNull(),
   reviewedAt: ts('reviewed_at'),
 })
 
-export const auditLogs = pgTable('audit_logs', {
-  logId: bigint('log_id', { mode: 'number' }).primaryKey().generatedByDefaultAsIdentity(),
-  userId: integer('user_id'),
-  action: varchar('action').notNull(),
-  entityType: varchar('entity_type').notNull(),
-  entityId: varchar('entity_id'),
+export const auditLogs = mysqlTable('audit_logs', {
+  logId: bigint('log_id', { mode: 'number' }).primaryKey().autoincrement(),
+  userId: int('user_id'),
+  action: varchar('action', { length: 50 }).notNull(),
+  entityType: varchar('entity_type', { length: 50 }).notNull(),
+  entityId: varchar('entity_id', { length: 64 }),
   loggedAt: ts('logged_at').notNull(),
-  requestId: varchar('request_id'),
-  detailsJson: jsonb('details_json').$type<Record<string, unknown> | null>(),
+  requestId: varchar('request_id', { length: 64 }),
+  detailsJson: jsonText('details_json'),
 })
 
 export type Staff = typeof users.$inferSelect

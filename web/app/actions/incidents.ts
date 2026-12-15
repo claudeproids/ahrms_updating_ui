@@ -63,15 +63,16 @@ export async function createIncident(_prev: CreateIncidentState, formData: FormD
   if (Object.keys(fieldErrors).length) return { fieldErrors }
 
   const created = await db.transaction(async (tx) => {
-    // Serialize case-number allocation so two reports never share a number.
-    await tx.execute(sql`select pg_advisory_xact_lock(424242)`)
+    // Serialize case-number allocation so two reports never share a number: the locking read
+    // holds this year's range of case numbers until the transaction ends.
     const year = incidentDate.slice(0, 4)
     const [{ maxNo }] = await tx
       .select({
-        maxNo: sql<number>`coalesce(max(substring(${incidents.incidentNo} from '\\d+$')::int), 0)`,
+        maxNo: sql<number>`coalesce(max(cast(substring_index(${incidents.incidentNo}, '-', -1) as unsigned)), 0)`,
       })
       .from(incidents)
       .where(sql`${incidents.incidentNo} like ${`INC-${year}-%`}`)
+      .for('update')
     const incidentNo = `INC-${year}-${String(Number(maxNo) + 1).padStart(4, '0')}`
     const [row] = await tx
       .insert(incidents)
@@ -85,12 +86,12 @@ export async function createIncident(_prev: CreateIncidentState, formData: FormD
         status: 'REPORTED',
         createdAt: manilaNow,
       })
-      .returning({ id: incidents.incidentId })
+      .$returningId()
     if (species) {
-      await tx.insert(incidentAnimals).values({ incidentId: row.id, species, name: animalName || null })
+      await tx.insert(incidentAnimals).values({ incidentId: row.incidentId, species, name: animalName || null })
     }
     await writeAudit(
-      { userId: staff.userId, action: 'CREATE', entityType: 'incidents', entityId: row.id, details: { incident_no: incidentNo } },
+      { userId: staff.userId, action: 'CREATE', entityType: 'incidents', entityId: row.incidentId, details: { incident_no: incidentNo } },
       tx,
     )
     return row
@@ -98,7 +99,7 @@ export async function createIncident(_prev: CreateIncidentState, formData: FormD
 
   revalidatePath('/incidents')
   revalidatePath('/dashboard')
-  redirect(`/incidents/${created.id}?created=1`)
+  redirect(`/incidents/${created.incidentId}?created=1`)
 }
 
 export async function updateIncidentStatus(incidentId: number, toStatus: string, note: string): Promise<ActionResult> {
@@ -114,13 +115,12 @@ export async function updateIncidentStatus(incidentId: number, toStatus: string,
     return { ok: false, error: 'Add a short reason (at least 10 characters) for this change.' }
   }
   const changed = await db.transaction(async (tx) => {
-    const moved = await tx
+    const [moved] = await tx
       .update(incidents)
       .set({ status: toStatus, updatedAt: manilaNow })
       .where(and(eq(incidents.incidentId, incidentId), eq(incidents.status, current.status)))
-      .returning({ id: incidents.incidentId })
     // Someone else moved the case after it was read: record nothing.
-    if (!moved.length) return false
+    if (!moved.affectedRows) return false
     await writeAudit(
       {
         userId: staff.userId,
@@ -150,12 +150,12 @@ export async function addAnimal(incidentId: number, input: { species: string; na
   const [row] = await db
     .insert(incidentAnimals)
     .values({ incidentId, species, name: input.name.trim().slice(0, 100) || null, conditionOutcome: outcome })
-    .returning({ id: incidentAnimals.incidentAnimalId })
+    .$returningId()
   await writeAudit({
     userId: staff.userId,
     action: 'CREATE',
     entityType: 'incident_animals',
-    entityId: row.id,
+    entityId: row.incidentAnimalId,
     details: { incident_id: incidentId, species },
   })
   revalidatePath(`/incidents/${incidentId}`)
@@ -206,12 +206,12 @@ export async function addEvidence(
       caption: input.caption.trim().slice(0, 255) || null,
       uploadedAt: manilaNow,
     })
-    .returning({ id: evidence.evidenceId })
+    .$returningId()
   await writeAudit({
     userId: staff.userId,
     action: 'CREATE',
     entityType: 'evidence',
-    entityId: row.id,
+    entityId: row.evidenceId,
     details: { incident_id: incidentId, media_type: input.mediaType },
   })
   revalidatePath(`/incidents/${incidentId}`)
@@ -237,12 +237,12 @@ export async function linkOffender(
   const [row] = await db
     .insert(incidentOffenders)
     .values({ incidentId, offenderId: input.offenderId, role: input.role, outcome: input.outcome.trim().slice(0, 100) || null })
-    .returning({ id: incidentOffenders.incidentOffenderId })
+    .$returningId()
   await writeAudit({
     userId: staff.userId,
     action: 'CREATE',
     entityType: 'incident_offenders',
-    entityId: row.id,
+    entityId: row.incidentOffenderId,
     details: { incident_id: incidentId, offender_id: input.offenderId, role: input.role },
   })
   revalidatePath(`/incidents/${incidentId}`)

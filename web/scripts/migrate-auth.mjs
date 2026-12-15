@@ -1,11 +1,12 @@
-// Creates or updates Better Auth's own tables (user, session, account, verification)
-// using Better Auth's migration API, with the same options that matter to the schema as lib/auth.ts.
-// Usage: DATABASE_URL=... node scripts/migrate-auth.mjs
-import pg from 'pg'
+// Creates or updates Better Auth's own tables (user, session, account, verification) in the AHRMS
+// MySQL database, using Better Auth's migration API with the options that matter to the schema.
+// The group's 9 tables are not touched.
+// Usage: DATABASE_URL=mysql://root:@localhost:3306/ahrms node scripts/migrate-auth.mjs
+import mysql from 'mysql2/promise'
 import { betterAuth } from 'better-auth'
 import { getMigrations } from 'better-auth/db/migration'
 
-const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL })
+const pool = mysql.createPool({ uri: process.env.DATABASE_URL })
 const options = { database: pool, emailAndPassword: { enabled: true } }
 betterAuth(options)
 const { toBeCreated, toBeAdded, runMigrations } = await getMigrations(options)
