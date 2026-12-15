@@ -37,6 +37,8 @@ describe('dashboard', () => {
     expect(text).toContain('Your recent reports')
     expect(text).not.toContain('Disputes awaiting a decision')
     expect(html).toContain('href="/incidents/new"')
+    expect(text).not.toContain('Open disputes')
+    expect(html).not.toContain('href="/disputes"')
   })
 
   it('gives police the triage and investigation queues', async () => {

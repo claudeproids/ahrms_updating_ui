@@ -19,11 +19,18 @@ describe('/offenders', () => {
     expect(narrowed.length).toBeLessThan(30)
   })
 
-  it('offers adding people only to roles that manage offenders', async () => {
-    await asRole('POLICE_OFFICER')
-    expect(render(await OffendersPage({ searchParams: params({}) })).text).toContain('Add to registry')
-    await asRole('SHELTER_STAFF')
-    expect(render(await OffendersPage({ searchParams: params({}) })).text).not.toContain('Add to registry')
+  it('offers adding people to the roles that may open it', async () => {
+    for (const role of ['ADMIN', 'POLICE_OFFICER'] as const) {
+      await asRole(role)
+      expect(render(await OffendersPage({ searchParams: params({}) })).text).toContain('Add to registry')
+    }
+  })
+
+  it('refuses shelter staff and reviewers', async () => {
+    for (const role of ['SHELTER_STAFF', 'REVIEWER'] as const) {
+      await asRole(role)
+      await expect(OffendersPage({ searchParams: params({}) })).rejects.toThrow('REDIRECT:/dashboard?denied=1')
+    }
   })
 })
 
@@ -32,6 +39,11 @@ describe('/offense-types', () => {
     await asRole('SHELTER_STAFF')
     const { html } = render(await OffenseTypesPage())
     expect(html.match(/href="\/incidents\?type=\d+"/g)).toHaveLength(8)
+  })
+
+  it('refuses reviewers', async () => {
+    await asRole('REVIEWER')
+    await expect(OffenseTypesPage()).rejects.toThrow('REDIRECT:/dashboard?denied=1')
   })
 })
 

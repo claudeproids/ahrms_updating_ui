@@ -8,7 +8,7 @@ import { SeverityMeter } from '@/components/ahrms/badges'
 export const metadata: Metadata = { title: 'Offense types' }
 
 export default async function OffenseTypesPage() {
-  await requireStaff()
+  await requireStaff('viewOffenseTypes')
   const types = await getOffenseTypeUsage()
   return (
     <>

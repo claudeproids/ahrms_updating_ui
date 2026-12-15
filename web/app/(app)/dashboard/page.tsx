@@ -88,13 +88,15 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           href="/incidents?status=UNDER_INVESTIGATION"
         />
         <StatCard label="Verified" value={counts.VERIFIED} hint="Findings confirmed" href="/incidents?status=VERIFIED" />
-        <StatCard
-          label="Open disputes"
-          value={openDisputeTotal}
-          hint={`${disputeCounts['Submitted'] ?? 0} not yet picked up`}
-          href="/disputes"
-          tone={openDisputeTotal ? 'alert' : 'default'}
-        />
+        {can(staff.role, 'viewDisputes') ? (
+          <StatCard
+            label="Open disputes"
+            value={openDisputeTotal}
+            hint={`${disputeCounts['Submitted'] ?? 0} not yet picked up`}
+            href="/disputes"
+            tone={openDisputeTotal ? 'alert' : 'default'}
+          />
+        ) : null}
         {staffCounts ? (
           <StatCard label="Active staff" value={staffCounts.active} hint={`${staffCounts.inactive} deactivated`} href="/admin/users" />
         ) : null}

@@ -37,4 +37,9 @@ describe('/disputes', () => {
     await asRole('POLICE_OFFICER')
     expect((await page()).text).not.toContain('Record decision')
   })
+
+  it('refuses shelter staff', async () => {
+    await asRole('SHELTER_STAFF')
+    await expect(DisputesPage({ searchParams: params({}) })).rejects.toThrow('REDIRECT:/dashboard?denied=1')
+  })
 })

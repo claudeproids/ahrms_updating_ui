@@ -18,7 +18,7 @@ export const metadata: Metadata = { title: 'Offender registry' }
 const SEX: Record<string, string> = { M: 'Male', F: 'Female', O: 'Other' }
 
 export default async function OffendersPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
-  const staff = await requireStaff()
+  const staff = await requireStaff('viewOffenders')
   const raw = (await searchParams).q
   const q = (Array.isArray(raw) ? raw[0] : raw)?.trim() ?? ''
   const rows = await listOffenders(q)

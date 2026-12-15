@@ -26,7 +26,7 @@ const VIEWS = [
 const NOUN = { open: 'open disputes', resolved: 'decided disputes', all: 'disputes' }
 
 export default async function DisputesPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
-  const staff = await requireStaff()
+  const staff = await requireStaff('viewDisputes')
   const sp = await searchParams
   const view = parseDisputeFilter(sp.view)
   const q = (Array.isArray(sp.q) ? sp.q[0] : sp.q)?.trim() ?? ''

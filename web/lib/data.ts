@@ -288,7 +288,7 @@ export async function getRecentActivity(opts: { userId?: number; limit?: number 
       details: auditLogs.detailsJson,
       actorName: actor.fullName,
       actorRole: actor.role,
-      incidentNo: sql<string | null>`(select i.incident_no from incidents i where ${auditLogs.entityType} = 'incidents' and cast(i.incident_id as char) = ${auditLogs.entityId})`,
+      incidentNo: sql<string | null>`(select i.incident_no from incidents i where ${auditLogs.entityType} = 'incidents' and i.incident_id = cast(${auditLogs.entityId} as unsigned))`,
     })
     .from(auditLogs)
     .leftJoin(actor, eq(actor.userId, auditLogs.userId))

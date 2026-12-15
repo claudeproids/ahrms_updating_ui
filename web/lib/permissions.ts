@@ -21,6 +21,10 @@ const PERMISSIONS = {
   reviewDispute: ['ADMIN', 'REVIEWER'],
   viewAudit: ['ADMIN', 'REVIEWER'],
   manageUsers: ['ADMIN'],
+  // Read access to the shared pages, limited to the roles whose work needs them.
+  viewDisputes: ['ADMIN', 'POLICE_OFFICER', 'REVIEWER'],
+  viewOffenders: ['ADMIN', 'POLICE_OFFICER'],
+  viewOffenseTypes: ['ADMIN', 'POLICE_OFFICER', 'SHELTER_STAFF'],
 } as const satisfies Record<string, readonly Role[]>
 
 export type Permission = keyof typeof PERMISSIONS
