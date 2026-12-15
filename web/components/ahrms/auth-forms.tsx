@@ -92,7 +92,8 @@ export function SignInForm({ demo }: { demo: boolean }) {
         <div className="flex flex-col gap-2 rounded-xl border border-border bg-card p-4 text-sm">
           <p className="font-semibold text-foreground">Synthetic demo accounts</p>
           <p className="leading-relaxed text-muted-foreground">
-            Seeded from the repository with password <code className="rounded bg-muted px-1 font-mono">AhrmsDemo!2026</code>.
+            Use the password you set as <code className="rounded bg-muted px-1 font-mono">LOGIN_PASSWORD</code> when you ran
+            create-logins during setup.
           </p>
           <ul className="flex flex-col gap-1 font-mono text-xs text-foreground">
             <li>maria.villanueva@ahrms.test — Administrator</li>

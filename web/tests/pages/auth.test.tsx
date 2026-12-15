@@ -16,6 +16,13 @@ describe('/sign-in', () => {
     expect(text).not.toContain('admin@ahrms.test')
   })
 
+  it('points to the password chosen at setup instead of a fixed one', async () => {
+    await asRole('none')
+    const { text } = render(await SignInPage({ searchParams: params({}) }))
+    expect(text).not.toContain('AhrmsDemo!2026')
+    expect(text).toContain('LOGIN_PASSWORD')
+  })
+
   it('sends a signed-in person to the dashboard', async () => {
     await asRole('ADMIN')
     await expect(SignInPage({ searchParams: params({}) })).rejects.toThrow('REDIRECT:/dashboard')
