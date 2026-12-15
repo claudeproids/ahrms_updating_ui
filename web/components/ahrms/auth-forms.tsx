@@ -3,38 +3,13 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
-import { Eye, EyeOff, Loader2, MailCheck } from 'lucide-react'
+import { Loader2, MailCheck } from 'lucide-react'
 import { authClient } from '@/lib/auth-client'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { FormError } from '@/components/ahrms/form-feedback'
-
-function PasswordInput({ id, name, autoComplete, minLength }: { id: string; name: string; autoComplete: string; minLength?: number }) {
-  const [visible, setVisible] = useState(false)
-  return (
-    <div className="relative">
-      <Input
-        id={id}
-        name={name}
-        type={visible ? 'text' : 'password'}
-        autoComplete={autoComplete}
-        minLength={minLength}
-        required
-        className="h-11 bg-card pr-11"
-      />
-      <button
-        type="button"
-        onClick={() => setVisible((v) => !v)}
-        aria-label={visible ? 'Hide password' : 'Show password'}
-        aria-pressed={visible}
-        className="absolute top-1/2 right-1.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
-      >
-        {visible ? <EyeOff aria-hidden className="size-4" /> : <Eye aria-hidden className="size-4" />}
-      </button>
-    </div>
-  )
-}
+import { PasswordInput } from '@/components/ahrms/password-input'
 
 export function SignInForm() {
   const router = useRouter()
@@ -78,7 +53,7 @@ export function SignInForm() {
               Forgot password?
             </Link>
           </div>
-          <PasswordInput id="password" name="password" autoComplete="current-password" />
+          <PasswordInput id="password" name="password" autoComplete="current-password" required className="h-11 bg-card" />
         </div>
         <Button type="submit" size="lg" className="h-11 text-base" disabled={pending}>
           {pending ? <Loader2 aria-hidden className="animate-spin" /> : null}
@@ -193,12 +168,12 @@ export function ResetPasswordForm({ token }: { token: string | null }) {
       <FormError message={error} />
       <div className="flex flex-col gap-2">
         <Label htmlFor="password">New password</Label>
-        <PasswordInput id="password" name="password" autoComplete="new-password" minLength={10} />
+        <PasswordInput id="password" name="password" autoComplete="new-password" minLength={10} required className="h-11 bg-card" />
         <p className="text-xs text-muted-foreground">At least 10 characters.</p>
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="confirm">Confirm new password</Label>
-        <PasswordInput id="confirm" name="confirm" autoComplete="new-password" minLength={10} />
+        <PasswordInput id="confirm" name="confirm" autoComplete="new-password" minLength={10} required className="h-11 bg-card" />
       </div>
       <Button type="submit" size="lg" className="h-11 text-base" disabled={pending}>
         {pending ? <Loader2 aria-hidden className="animate-spin" /> : null}

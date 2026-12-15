@@ -4,6 +4,9 @@ Next.js App Router app for police, shelter staff, reviewers and administrators. 
 Drizzle reads and writes the AHRMS tables in MySQL (XAMPP's MariaDB works too). The tables and synthetic data
 are the group's own `sql/01_schema.sql` and `sql/02_seed_data.sql` in this repository.
 
+See [docs/course-lessons.md](docs/course-lessons.md) for where each COMP 016 lesson
+(HTML, CSS, Bootstrap, JavaScript, Apache/PHP/MySQL) is applied in the code.
+
 ## Configuration
 
 Create `web/.env.local`:

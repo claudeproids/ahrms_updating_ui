@@ -7,9 +7,10 @@ import { createIncident, type CreateIncidentState } from '@/app/actions/incident
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
+import { CountedTextarea } from '@/components/ahrms/counted-textarea'
 import { NativeSelect } from '@/components/ahrms/native-select'
 import { FieldError, FieldHint, FormError } from '@/components/ahrms/form-feedback'
+import { useUnsavedChangesWarning } from '@/components/ahrms/use-unsaved-changes'
 
 type OffenseType = { offenseTypeId: number; name: string; severityLevel: number; description: string | null }
 
@@ -22,9 +23,10 @@ function invalid(state: CreateIncidentState, field: string) {
 export function IncidentForm({ types, today, canRecordAnimals }: { types: OffenseType[]; today: string; canRecordAnimals: boolean }) {
   const [state, formAction, pending] = useActionState(createIncident, undefined)
   const err = (f: string) => state?.fieldErrors?.[f]
+  const formRef = useUnsavedChangesWarning<HTMLFormElement>()
 
   return (
-    <form action={formAction} className="flex flex-col gap-6" noValidate={false}>
+    <form ref={formRef} action={formAction} className="flex flex-col gap-6" noValidate={false}>
       <FormError message={state?.error ?? (state?.fieldErrors ? 'Check the highlighted fields and try again.' : null)} />
 
       <fieldset className="flex flex-col gap-5 rounded-2xl border border-border bg-card p-5 md:p-6">
@@ -69,7 +71,7 @@ export function IncidentForm({ types, today, canRecordAnimals }: { types: Offens
 
         <div className="flex flex-col gap-2">
           <Label htmlFor="description">Narrative</Label>
-          <Textarea
+          <CountedTextarea
             id="description"
             name="description"
             required

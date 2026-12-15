@@ -9,7 +9,7 @@ import { OFFENDER_ROLE_LABEL } from '@/lib/format'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
+import { CountedTextarea } from '@/components/ahrms/counted-textarea'
 import { NativeSelect } from '@/components/ahrms/native-select'
 import { FieldHint, FormError } from '@/components/ahrms/form-feedback'
 import { useAction } from '@/components/ahrms/use-action'
@@ -120,7 +120,7 @@ export function FileDisputeForm({ linkId, personName }: { linkId: number; person
       <FormError message={error} />
       <div className="flex flex-col gap-2">
         <Label htmlFor={id}>Why is {personName}&apos;s record disputed?</Label>
-        <Textarea id={id} value={reason} onChange={(e) => setReason(e.target.value)} required minLength={20} maxLength={2000} rows={3} className="bg-card" />
+        <CountedTextarea id={id} value={reason} onChange={(e) => setReason(e.target.value)} required minLength={20} maxLength={2000} rows={3} className="bg-card" />
         <FieldHint>A reviewer decides whether to uphold, amend or reject it. At least 20 characters.</FieldHint>
       </div>
       <Button type="submit" variant="outline" size="lg" className="h-10 self-start" disabled={pending}>

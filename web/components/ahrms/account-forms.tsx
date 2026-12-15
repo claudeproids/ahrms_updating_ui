@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { FieldHint, FormError } from '@/components/ahrms/form-feedback'
+import { PasswordInput } from '@/components/ahrms/password-input'
 import { useAction } from '@/components/ahrms/use-action'
 
 export function NameForm({ fullName }: { fullName: string }) {
@@ -70,16 +71,16 @@ export function PasswordForm() {
       <FormError message={error} />
       <div className="flex flex-col gap-2">
         <Label htmlFor={`${id}-current`}>Current password</Label>
-        <Input id={`${id}-current`} name="current" type="password" required autoComplete="current-password" className="h-10 bg-background" />
+        <PasswordInput id={`${id}-current`} name="current" required autoComplete="current-password" className="h-10 bg-background" />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
           <Label htmlFor={`${id}-next`}>New password</Label>
-          <Input id={`${id}-next`} name="next" type="password" required minLength={10} autoComplete="new-password" className="h-10 bg-background" />
+          <PasswordInput id={`${id}-next`} name="next" required minLength={10} autoComplete="new-password" className="h-10 bg-background" />
         </div>
         <div className="flex flex-col gap-2">
           <Label htmlFor={`${id}-confirm`}>Confirm new password</Label>
-          <Input id={`${id}-confirm`} name="confirm" type="password" required minLength={10} autoComplete="new-password" className="h-10 bg-background" />
+          <PasswordInput id={`${id}-confirm`} name="confirm" required minLength={10} autoComplete="new-password" className="h-10 bg-background" />
         </div>
       </div>
       <FieldHint>At least 10 characters. Changing it signs you out on other devices.</FieldHint>

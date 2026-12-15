@@ -6,7 +6,7 @@ import { updateIncidentStatus } from '@/app/actions/incidents'
 import { statusNoteRequired } from '@/lib/view'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
+import { CountedTextarea } from '@/components/ahrms/counted-textarea'
 import { FieldHint, FormError } from '@/components/ahrms/form-feedback'
 import { useAction } from '@/components/ahrms/use-action'
 
@@ -56,7 +56,7 @@ export function StatusControl({ incidentId, current, options }: { incidentId: nu
       </fieldset>
       <div className="flex flex-col gap-2">
         <Label htmlFor={noteId}>Note {needsNote ? '(required)' : '(optional)'}</Label>
-        <Textarea
+        <CountedTextarea
           id={noteId}
           value={note}
           onChange={(e) => setNote(e.target.value)}

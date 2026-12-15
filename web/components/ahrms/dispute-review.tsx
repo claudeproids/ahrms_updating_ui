@@ -6,7 +6,7 @@ import { resolveDispute, startDisputeReview } from '@/app/actions/disputes'
 import { DISPUTE_DECISIONS } from '@/lib/permissions'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
+import { CountedTextarea } from '@/components/ahrms/counted-textarea'
 import { FieldHint, FormError } from '@/components/ahrms/form-feedback'
 import { useAction } from '@/components/ahrms/use-action'
 
@@ -65,7 +65,7 @@ export function DisputeReview({ disputeId, status }: { disputeId: number; status
         </fieldset>
         <div className="flex flex-col gap-2">
           <Label htmlFor={id}>Resolution</Label>
-          <Textarea id={id} value={resolution} onChange={(e) => setResolution(e.target.value)} required minLength={20} maxLength={2000} rows={3} className="bg-background" />
+          <CountedTextarea id={id} value={resolution} onChange={(e) => setResolution(e.target.value)} required minLength={20} maxLength={2000} rows={3} className="bg-background" />
           <FieldHint>Explain the decision for the case record. At least 20 characters.</FieldHint>
         </div>
         <Button type="submit" size="lg" className="h-10 self-start" disabled={decide.pending}>

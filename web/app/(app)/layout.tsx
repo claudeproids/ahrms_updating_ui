@@ -26,6 +26,15 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <main id="main" className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-4 py-8 md:px-8">
           {children}
         </main>
+        <footer className="border-t border-border px-4 py-5 md:px-8">
+          <div className="mx-auto flex w-full max-w-7xl flex-col gap-1 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              <abbr title="Animal Harassment Records Management System" className="no-underline">AHRMS</abbr> &middot; Every
+              action you take here is recorded in the audit log.
+            </p>
+            <p>Times are Philippine Standard Time (UTC+8)</p>
+          </div>
+        </footer>
       </div>
     </div>
   )
