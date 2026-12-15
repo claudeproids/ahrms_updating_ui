@@ -11,7 +11,8 @@ import { asRole } from '../helpers/session'
 afterEach(() => vi.restoreAllMocks())
 
 const NONE = 999999
-type Case = { name: string; permission: Permission; refusal: string; call: () => Promise<{ error?: string } | undefined> }
+const errorOf = (result: unknown) => (result as { error?: string } | undefined)?.error
+type Case = { name: string; permission: Permission; refusal: string; call: () => Promise<unknown> }
 
 const CASES: Case[] = [
   { name: 'createIncident', permission: 'createIncident', refusal: 'You do not have permission to file incidents.', call: () => incidents.createIncident(undefined, new FormData()) },
@@ -33,15 +34,15 @@ const CASES: Case[] = [
 describe.each(ROLES)('%s', (role) => {
   it.each(CASES)('$name is allowed only when the role has its permission', async ({ permission, refusal, call }) => {
     await asRole(role)
-    const result = await call()
-    if (can(role, permission)) expect(result?.error).not.toBe(refusal)
-    else expect(result?.error).toBe(refusal)
+    const error = errorOf(await call())
+    if (can(role, permission)) expect(error).not.toBe(refusal)
+    else expect(error).toBe(refusal)
   })
 })
 
 describe('signed out', () => {
   it.each(CASES)('$name is refused', async ({ refusal, call }) => {
     await asRole('none')
-    expect((await call())?.error).toBe(refusal)
+    expect(errorOf(await call())).toBe(refusal)
   })
 })

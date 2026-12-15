@@ -33,8 +33,8 @@ On Windows, set the password first and run the script without the prefix: in Com
 
 `migrate-auth.mjs` adds four tables next to the group's nine: `user`, `session`, `account` and `verification`.
 It does not change the group's tables. Re-importing `01_schema.sql` drops the whole `ahrms` database, so run both
-scripts again afterwards. `create-logins.mjs` skips staff who already have a login, so it is safe to re-run after
-adding people.
+scripts again afterwards. `create-logins.mjs` skips staff who already have a login and deactivated staff, so it is safe to
+re-run after adding or reactivating people.
 
 Everyone then signs in with their `users.email` and `LOGIN_PASSWORD`, for example
 `maria.villanueva@ahrms.test` (administrator), `ricardo.santos@ahrms.test` (police officer),

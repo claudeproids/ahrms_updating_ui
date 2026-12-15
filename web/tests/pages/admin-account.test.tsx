@@ -4,24 +4,41 @@ import { pool } from '@/lib/db'
 import StaffPage from '@/app/(app)/admin/users/page'
 import AccountPage from '@/app/(app)/account/page'
 import { asRole } from '../helpers/session'
-import { render } from '../helpers/render'
+import { params, render } from '../helpers/render'
 
 afterEach(() => vi.restoreAllMocks())
 
 describe('/admin/users', () => {
   it('is for administrators only', async () => {
     await asRole('REVIEWER')
-    await expect(StaffPage()).rejects.toThrow('REDIRECT:/dashboard?denied=1')
+    await expect(StaffPage({ searchParams: params({}) })).rejects.toThrow('REDIRECT:/dashboard?denied=1')
     await asRole('POLICE_OFFICER')
-    await expect(StaffPage()).rejects.toThrow('REDIRECT:/dashboard?denied=1')
+    await expect(StaffPage({ searchParams: params({}) })).rejects.toThrow('REDIRECT:/dashboard?denied=1')
   })
 
-  it('lists every staff account with its controls', async () => {
+  it('lists active staff with their controls and hides deactivated accounts', async () => {
     await asRole('ADMIN')
-    const { html, text } = render(await StaffPage())
-    expect(html.match(/data-user-id="\d+"/g)).toHaveLength(14)
+    const { html, text } = render(await StaffPage({ searchParams: params({}) }))
+    expect(html.match(/data-user-id="\d+"/g)).toHaveLength(13)
+    expect(text).not.toContain('kenneth.ortega@ahrms.test')
+    expect(text).toContain('Show deactivated (1)')
     expect(text).toContain('Create account')
     expect(text).toContain('Set temporary password')
+  })
+
+  it('shows deactivated accounts on request so they can be reactivated', async () => {
+    await asRole('ADMIN')
+    const { html, text } = render(await StaffPage({ searchParams: params({ show: 'deactivated' }) }))
+    expect(html.match(/data-user-id="\d+"/g)).toHaveLength(14)
+    expect(text).toContain('kenneth.ortega@ahrms.test')
+    expect(text).toContain('Hide deactivated')
+  })
+
+  it('gives deactivated staff no sign-in', async () => {
+    const [rows] = await pool.query<RowDataPacket[]>(
+      "select count(*) as n from `user` where lower(email) = 'kenneth.ortega@ahrms.test'",
+    )
+    expect(rows[0].n).toBe(0)
   })
 })
 

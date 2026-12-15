@@ -1,4 +1,5 @@
-// Gives every staff member in the AHRMS `users` table a Better Auth sign-in with LOGIN_PASSWORD.
+// Gives every active staff member in the AHRMS `users` table a Better Auth sign-in with LOGIN_PASSWORD.
+// Deactivated staff get none, so they cannot sign in even if reactivated by mistake in phpMyAdmin.
 // Staff who already have a login are skipped, so it is safe to run again after adding people in phpMyAdmin.
 // Run scripts/migrate-auth.mjs first.
 // Usage: DATABASE_URL=mysql://root:@localhost:3306/ahrms LOGIN_PASSWORD='...' node scripts/create-logins.mjs
@@ -12,7 +13,7 @@ if (!PASSWORD || PASSWORD.length < 10) throw new Error('Set LOGIN_PASSWORD (10+ 
 const conn = await mysql.createConnection({ uri: process.env.DATABASE_URL })
 try {
   await conn.beginTransaction()
-  const [staff] = await conn.query('SELECT full_name, email FROM users')
+  const [staff] = await conn.query('SELECT full_name, email FROM users WHERE is_active = 1')
   const hash = await hashPassword(PASSWORD)
   let created = 0
   for (const u of staff) {

@@ -1,30 +1,48 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { requireStaff } from '@/lib/session'
 import { listStaff } from '@/lib/data'
 import { formatDateTime, formatRelative, initials } from '@/lib/format'
 import { PageHeader } from '@/components/ahrms/page'
 import { RoleBadge } from '@/components/ahrms/badges'
 import { Reveal } from '@/components/ahrms/incident/reveal'
+import { buttonVariants } from '@/components/ui/button'
 import { CreateStaffForm, EditStaffForm, ResetPasswordForm } from '@/components/ahrms/staff-admin'
 
 export const metadata: Metadata = { title: 'Staff accounts' }
 
-export default async function StaffPage() {
+export default async function StaffPage({ searchParams }: { searchParams: Promise<{ show?: string }> }) {
   const me = await requireStaff('manageUsers')
-  const staff = await listStaff()
-  const active = staff.filter((s) => s.isActive).length
+  const { show } = await searchParams
+  const all = await listStaff()
+  const active = all.filter((s) => s.isActive).length
+  const deactivated = all.length - active
+  // Deactivated accounts keep their records but stay out of the list unless asked for, so they can be reactivated.
+  const showDeactivated = show === 'deactivated'
+  const staff = showDeactivated ? all : all.filter((s) => s.isActive)
 
   return (
     <>
       <PageHeader
         eyebrow="Administration"
         title="Staff accounts"
-        description={`${active} active and ${staff.length - active} deactivated. Accounts are created here only; there is no public sign-up.`}
+        description={`${active} active and ${deactivated} deactivated. Accounts are created here only; there is no public sign-up.`}
       />
 
       <Reveal label="Create account" className="bg-card">
         <CreateStaffForm />
       </Reveal>
+
+      {deactivated ? (
+        <div className="flex justify-end">
+          <Link
+            href={showDeactivated ? '/admin/users' : '/admin/users?show=deactivated'}
+            className={buttonVariants({ variant: 'ghost', size: 'lg', className: 'h-10' })}
+          >
+            {showDeactivated ? 'Hide deactivated' : `Show deactivated (${deactivated})`}
+          </Link>
+        </div>
+      ) : null}
 
       <ul className="grid gap-4 xl:grid-cols-2">
         {staff.map((s) => (
