@@ -28,8 +28,8 @@ node --env-file=.env.local scripts/migrate-auth.mjs
 LOGIN_PASSWORD='<choose-a-password>' node --env-file=.env.local scripts/create-logins.mjs
 ```
 
-On Windows PowerShell, set the password with `$env:LOGIN_PASSWORD='<choose-a-password>'` first, then run the script
-without the prefix.
+On Windows, set the password first and run the script without the prefix: in Command Prompt
+`set LOGIN_PASSWORD=<choose-a-password>`, in PowerShell `$env:LOGIN_PASSWORD='<choose-a-password>'`.
 
 `migrate-auth.mjs` adds four tables next to the group's nine: `user`, `session`, `account` and `verification`.
 It does not change the group's tables. Re-importing `01_schema.sql` drops the whole `ahrms` database, so run both
