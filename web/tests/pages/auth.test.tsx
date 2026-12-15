@@ -7,20 +7,13 @@ import { params, render } from '../helpers/render'
 afterEach(() => vi.restoreAllMocks())
 
 describe('/sign-in', () => {
-  it('lists demo accounts that exist in the seeded data', async () => {
+  it('shows no demo accounts or password hints', async () => {
     await asRole('none')
     const { text } = render(await SignInPage({ searchParams: params({}) }))
-    for (const email of ['maria.villanueva@ahrms.test', 'ricardo.santos@ahrms.test', 'bea.lopez@ahrms.test', 'leticia.granado@ahrms.test']) {
-      expect(text).toContain(email)
-    }
-    expect(text).not.toContain('admin@ahrms.test')
-  })
-
-  it('points to the password chosen at setup instead of a fixed one', async () => {
-    await asRole('none')
-    const { text } = render(await SignInPage({ searchParams: params({}) }))
+    expect(text).not.toContain('Synthetic demo accounts')
+    expect(text).not.toContain('maria.villanueva@ahrms.test')
+    expect(text).not.toContain('LOGIN_PASSWORD')
     expect(text).not.toContain('AhrmsDemo!2026')
-    expect(text).toContain('LOGIN_PASSWORD')
   })
 
   it('sends a signed-in person to the dashboard', async () => {

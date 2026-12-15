@@ -36,7 +36,7 @@ function PasswordInput({ id, name, autoComplete, minLength }: { id: string; name
   )
 }
 
-export function SignInForm({ demo }: { demo: boolean }) {
+export function SignInForm() {
   const router = useRouter()
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
@@ -88,21 +88,6 @@ export function SignInForm({ demo }: { demo: boolean }) {
       <p className="text-sm leading-relaxed text-muted-foreground">
         Accounts are issued by your agency administrator. There is no public sign-up.
       </p>
-      {demo ? (
-        <div className="flex flex-col gap-2 rounded-xl border border-border bg-card p-4 text-sm">
-          <p className="font-semibold text-foreground">Synthetic demo accounts</p>
-          <p className="leading-relaxed text-muted-foreground">
-            Use the password you set as <code className="rounded bg-muted px-1 font-mono">LOGIN_PASSWORD</code> when you ran
-            create-logins during setup.
-          </p>
-          <ul className="flex flex-col gap-1 font-mono text-xs text-foreground">
-            <li>maria.villanueva@ahrms.test — Administrator</li>
-            <li>ricardo.santos@ahrms.test — Police officer</li>
-            <li>bea.lopez@ahrms.test — Shelter staff</li>
-            <li>leticia.granado@ahrms.test — Reviewer</li>
-          </ul>
-        </div>
-      ) : null}
     </div>
   )
 }

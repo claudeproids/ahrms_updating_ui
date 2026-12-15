@@ -26,10 +26,23 @@ export const user = mysqlTable('user', {
 // ---- AHRMS tables (mirrors github.com/ybargs/ahrms_updating_ui sql/01_schema.sql) ----
 // Timestamps are stored without time zone in Philippine local time, so they are read as strings.
 // MariaDB (XAMPP) stores JSON as LONGTEXT and hands it back as a string; MySQL 8 hands back an object.
+// A row whose text is not valid JSON (for example one edited by hand in phpMyAdmin) is kept as { text }
+// so one bad row cannot take down the dashboard or the audit log.
+export function parseJsonColumn(value: unknown): Record<string, unknown> | null {
+  if (value === null || value === undefined || value === '') return null
+  if (typeof value !== 'string') return value as Record<string, unknown>
+  try {
+    const parsed: unknown = JSON.parse(value)
+    return parsed && typeof parsed === 'object' ? (parsed as Record<string, unknown>) : { value: parsed }
+  } catch {
+    return { text: value }
+  }
+}
+
 const jsonText = customType<{ data: Record<string, unknown> | null; driverData: string | object | null }>({
   dataType: () => 'json',
   toDriver: (value) => JSON.stringify(value),
-  fromDriver: (value) => (typeof value === 'string' ? JSON.parse(value) : (value as Record<string, unknown> | null)),
+  fromDriver: parseJsonColumn,
 })
 
 const ts = (name: string) => datetime(name, { mode: 'string' })

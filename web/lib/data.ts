@@ -38,7 +38,8 @@ export async function getOffenseTypeUsage() {
     })
     .from(offenseTypes)
     .leftJoin(incidents, eq(incidents.offenseTypeId, offenseTypes.offenseTypeId))
-    .groupBy(offenseTypes.offenseTypeId)
+    // Every selected column is grouped, so servers with ONLY_FULL_GROUP_BY accept it.
+    .groupBy(offenseTypes.offenseTypeId, offenseTypes.name, offenseTypes.description, offenseTypes.severityLevel)
     .orderBy(desc(offenseTypes.severityLevel), asc(offenseTypes.name))
 }
 

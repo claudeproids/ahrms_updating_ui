@@ -18,7 +18,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
           Password updated. Sign in with your new password.
         </p>
       ) : null}
-      <SignInForm demo={process.env.NODE_ENV !== 'production'} />
+      <SignInForm />
     </AuthShell>
   )
 }
